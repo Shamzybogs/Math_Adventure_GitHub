@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Math Adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+
+<!-- TITLE -->
+<section id="title" class="scr on">
+  
+  <button id="playBtn" class="btn" aria-label="Play"></button>
+</section>
+
+<!-- GAME -->
+<section id="play" class="scr">
+  <div id="score">Hits: 0</div>
+  <div id="timer">10</div>
+  <svg id="stick" viewBox="0 0 120 150"><g id="sFig" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="legA" d="M35 95 L18 125"/><path id="legB" d="M35 95 L55 125"/><path d="M45 48 L35 95"/><path d="M40 62 L10 72"/><circle cx="45" cy="30" r="18"/><g id="armF"><path d="M40 62 L85 52"/><g id="sword"><g transform="translate(86 52) rotate(22)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-3.5 -9 L-3.5 -34 L0 -46 L3.5 -34 L3.5 -9 Z" fill="#e4edf3"/><path d="M-3.5 -9 L-3.5 -34 L0 -46 Z" fill="#fff" stroke="none" opacity=".75"/><path d="M0 -12 L0 -36" stroke="#8fa5b4" stroke-width="1.6"/><rect x="-9" y="-9" width="18" height="4.5" rx="2" fill="#f2b632"/><rect x="-2.4" y="-4.5" width="4.8" height="11" fill="#7a3f12"/><circle cx="0" cy="9.2" r="3" fill="#f2b632"/></g></g></g></g></svg>
+  <div id="hpWrap"><div id="hpBar"></div></div><div id="hpTxt">Slime 50/50</div>
+  <div id="pWrap"><div id="pBar"></div></div><div id="pTxt">You 100/100</div>
+  <div id="slimeBox"><img id="slimeImg" alt="Slime" draggable="false"></div>
+  <div id="qbar"></div>
+  <div id="pad"></div>
+  <button id="pauseBtn" class="btn" aria-label="Pause">II</button>
+  <button id="bSlow" class="btn buff" style="left:74.6%;top:60%" title="Slow time: the timer runs at half speed for 5 seconds"><i>⏳</i>Slow time</button>
+  <button id="bDmg" class="btn buff" style="left:82.4%;top:60%" title="Double the damage of this round's attack"><i>⚔️</i>Damage ×2</button>
+  <button id="bSafe" class="btn buff" style="left:90.2%;top:60%" title="The next 3 questions are answered correctly for you"><i>🛡️</i>No wrong ×3</button>
+
+  <div id="result" class="ov"><div class="panel" id="resTxt"></div><button id="nextBtn" class="btn">NEXT ROUND</button></div>
+  <div id="pause" class="ov"><button id="resumeBtn" class="btn">RESUME</button><button id="quitBtn" class="btn">QUIT</button></div>
+</section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

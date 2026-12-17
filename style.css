@@ -1,0 +1,80 @@
+:root{--ink:#4a2000;--gold:#ffdc5a;--page:#e9e4da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#1b1a18}}
+:root[data-theme="dark"]{--page:#1b1a18}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);display:flex;align-items:center;justify-content:center;font-family:"Patrick Hand","Comic Sans MS",cursive;color:var(--ink);overflow:hidden}
+#game{position:relative;container-type:inline-size;width:min(100vw,161vh);aspect-ratio:1000/621;overflow:hidden;background:#6fe5ff;user-select:none;-webkit-user-select:none}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+.btn{font-family:inherit;color:var(--ink);background:var(--gold);border:.6cqw solid var(--ink);border-radius:.8cqw;cursor:pointer;line-height:1;padding:0}
+.btn:focus-visible{outline:.5cqw solid #0aa;outline-offset:.3cqw}
+.btn:active{transform:translateY(.3cqw)}
+/* title */
+#title{background:url(assets/title-bg.png) center/100% 100% no-repeat}
+#playBtn{position:absolute;left:37.1%;top:77.1%;width:27.9%;height:11.9%;background:transparent;border:0;font-size:0;color:transparent}
+#playBtn:active{background:#0002;transform:none}
+/* play */
+#play{background:url(assets/play-bg.png) center/100% 100% no-repeat}
+#stick{position:absolute;left:8%;top:22%;width:12%;transition:transform .45s cubic-bezier(.5,0,.3,1)}
+#stick.lunge{transform:translateX(52cqw)}
+#slimeBox{position:absolute;left:73%;top:16%;width:22%;transition:transform .15s}
+#slimeBox.hit{animation:hit .4s}
+#slimeBox.atk{transform:translateX(-50cqw);transition:transform .35s ease-in}
+#stick.hurt{animation:recoil .5s}
+@keyframes recoil{20%{transform:translateX(-3cqw) rotate(-10deg);filter:drop-shadow(0 0 .8cqw #f33)}to{transform:none}}
+#stick.ko{transform:translate(-2cqw,2cqw) rotate(-82deg);transform-origin:50% 100%;opacity:.85}
+#sFig{transform-box:view-box;transform-origin:35px 125px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+#armF{transform-box:view-box;transform-origin:40px 62px;animation:sway 1.4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+#legA,#legB{transform-box:view-box;transform-origin:35px 95px}
+#stick.run #sFig{animation:lean .16s ease-in-out infinite alternate}
+@keyframes lean{from{transform:rotate(7deg)}to{transform:translateY(-3px) rotate(7deg)}}
+#stick.run #legA{animation:legA .16s ease-in-out infinite alternate}
+#stick.run #legB{animation:legB .16s ease-in-out infinite alternate}
+@keyframes legA{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes legB{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}
+#stick.run #armF{animation:none;transform:rotate(-20deg)}
+#stick.cheer #sFig{animation:jump .45s ease-out 3}
+@keyframes jump{50%{transform:translateY(-14px)}}
+#stick.cheer #armF{animation:none;transform:rotate(-75deg)}
+#pWrap{position:absolute;left:2%;top:9.5%;width:22%;height:2.2cqw;border:.4cqw solid var(--ink);background:#fff;border-radius:1cqw;overflow:hidden}
+#pBar{height:100%;width:100%;background:#2fae4e;transition:width .4s}
+#pTxt{position:absolute;left:2%;top:13.2%;width:22%;text-align:center;font-size:2cqw}
+#slimeBox.dead{opacity:0;transition:opacity .6s}
+#slimeImg{display:block;width:100%;height:auto;pointer-events:none;transform-origin:50% 100%;animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03,.95)}}
+#sword{transform-box:view-box;transform-origin:86px 52px;transition:transform .2s}
+#stick.lunge #sword{transform:rotate(70deg)}
+@keyframes hit{25%{transform:translateX(2cqw) scaleX(.9)}60%{transform:translateX(-1.5cqw)}}
+#hpWrap{position:absolute;left:73%;top:3%;width:22%;height:2.2cqw;border:.4cqw solid var(--ink);background:#fff;border-radius:1cqw;overflow:hidden}
+#hpBar{height:100%;width:100%;background:#e23b3b;transition:width .4s}
+#hpTxt{position:absolute;left:73%;top:5.8%;width:22%;text-align:center;font-size:2cqw}
+#qbar{position:absolute;left:30.3%;top:40.4%;width:37.8%;height:11.6%;display:flex;align-items:center;justify-content:center;font-size:5.2cqw;z-index:3;color:var(--ink)}
+#qbar.bad{animation:shake .35s;background:#ff9d8a}
+#qbar.ok{background:#b6f28a}
+@keyframes shake{20%{transform:translateX(-1cqw)}60%{transform:translateX(1cqw)}}
+#pad{position:absolute;inset:0}
+#pad .btn{position:absolute;width:6.4%;height:10%;background:transparent;border:0;font-size:0;color:transparent}
+#pad .btn:active{background:#0003}
+#pad .back{background:var(--gold);border:.6cqw solid var(--ink);border-radius:.5cqw;font-size:3.2cqw;color:var(--ink)}
+#pad .back:active{background:#e8c240}
+#timer{position:absolute;left:50%;top:2%;transform:translateX(-50%);font-size:7cqw;color:var(--ink);text-shadow:0 0 1cqw #fff8}
+#timer.low{color:#c4160b}
+#score{position:absolute;left:2%;top:2%;font-size:3cqw;background:#fff8;padding:.5cqw 1.5cqw;border-radius:1cqw}
+#pauseBtn{position:absolute;left:1.6%;top:91.5%;width:5.2%;height:7.6%;background:transparent;border:0;font-size:0;color:transparent;z-index:4}
+.buff{position:absolute;width:7.2%;height:11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;font-size:1.5cqw;line-height:1.05;text-align:center;z-index:3}
+.buff i{font-style:normal;font-size:2.8cqw;line-height:1}
+.buff:disabled{opacity:.45;cursor:default;filter:grayscale(.6)}
+.buff.on{background:#b6f28a}
+#timer.slow{color:#1565c0}
+.float{position:absolute;font-size:6cqw;color:#c4160b;pointer-events:none;animation:up 1.2s forwards;z-index:5}
+@keyframes up{to{transform:translateY(-8cqw);opacity:0}}
+/* overlays */
+.ov{position:absolute;inset:0;background:#0007;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;z-index:10;text-align:center}
+.ov.on{display:flex}
+.ov .btn{width:38%;padding:1.8cqw 0;font-size:6cqw;letter-spacing:.4cqw}
+.panel{background:var(--gold);border:.7cqw solid var(--ink);padding:2.5cqw 4cqw;font-size:4cqw;max-width:70%;line-height:1.2}
+.panel b{font-size:7cqw;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
